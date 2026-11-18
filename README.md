@@ -79,7 +79,7 @@ Identifică IP-ul local al serverului (de exemplu `192.168.1.23`). Pe calculator
 python3 client.py --host 192.168.1.23 --name Ana
 ```
 
-Porturile implicite sunt **5000/TCP** și **5001/UDP**. Dacă sistemul întreabă despre firewall, permite Python pentru rețeaua locală sau permite aceste două porturi. Pentru demonstrația de mâine, varianta cu două terminale pe același calculator este cea mai sigură.
+Porturile implicite sunt **52000/TCP** și **52001/UDP**. Dacă sistemul întreabă despre firewall, permite Python pentru rețeaua locală sau permite aceste două porturi. Dacă unul este ocupat, pornește serverul și clienții cu aceleași porturi alternative, de exemplu `--tcp-port 52010 --udp-port 52011`. Pentru demonstrație, varianta cu două terminale pe același calculator este cea mai simplă.
 
 ## Comenzi client
 
@@ -117,7 +117,7 @@ client.py ── TCP ──► server.py ── TCP ──► client.py
 client.py ── UDP ──► server.py ── UDP ──► client.py
 ```
 
-- `server.py` deschide un socket TCP pe portul 5000 și unul UDP pe portul 5001.
+- `server.py` deschide un socket TCP pe portul 52000 și unul UDP pe portul 52001.
 - Pentru fiecare client TCP acceptat, serverul creează un **thread** separat. Astfel un client lent nu blochează ceilalți clienți.
 - Mai există un thread pentru bucla UDP. Un lock protejează lista de clienți, scorurile și trimiterea simultană pe TCP.
 - Mesajele sunt obiecte JSON. În TCP fiecare mesaj are o linie proprie; în UDP un mesaj ocupă o singură datagramă.
@@ -125,7 +125,7 @@ client.py ── UDP ──► server.py ── UDP ──► client.py
 
 ### Mini-scenariu de prezentare (1–2 minute)
 
-> „Am făcut Quiz Duel, o aplicație client–server. Serverul ascultă simultan pe portul 5000 prin TCP și 5001 prin UDP. Clientul trimite `HELLO` prin TCP, primește un token și își înregistrează apoi adresa UDP. Deci avem comunicare în ambele direcții pe ambele protocoale. Prin `answer` trimit răspuns fiabil prin TCP; prin `udp` trimit o datagramă UDP, iar serverul răspunde cu confirmarea. Serverul folosește thread-uri pentru clienți multipli, iar clasamentul este transmis tuturor.”
+> „Am făcut Quiz Duel, o aplicație client–server. Serverul ascultă simultan pe portul 52000 prin TCP și 52001 prin UDP. Clientul trimite `HELLO` prin TCP, primește un token și își înregistrează apoi adresa UDP. Deci avem comunicare în ambele direcții pe ambele protocoale. Prin `answer` trimit răspuns fiabil prin TCP; prin `udp` trimit o datagramă UDP, iar serverul răspunde cu confirmarea. Serverul folosește thread-uri pentru clienți multipli, iar clasamentul este transmis tuturor.”
 
 ## Verificare rapidă
 

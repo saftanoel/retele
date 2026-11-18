@@ -220,8 +220,8 @@ class QuizClient:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Client TCP + UDP pentru Quiz Duel")
     parser.add_argument("--host", default="127.0.0.1", help="IP-ul calculatorului pe care rulează serverul")
-    parser.add_argument("--tcp-port", type=int, default=5000, help="port TCP (implicit: 5000)")
-    parser.add_argument("--udp-port", type=int, default=5001, help="port UDP (implicit: 5001)")
+    parser.add_argument("--tcp-port", type=int, default=52000, help="port TCP (implicit: 52000)")
+    parser.add_argument("--udp-port", type=int, default=52001, help="port UDP (implicit: 52001)")
     parser.add_argument("--name", help="numele afişat în joc; dacă lipsește, se cere în consolă")
     return parser.parse_args()
 
