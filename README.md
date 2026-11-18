@@ -1,4 +1,6 @@
-# Quiz Duel — proiect la Principiile Rețelelor de Calculatoare
+# retele
+
+## Quiz Duel — proiect la Principiile Rețelelor de Calculatoare
 
 O aplicație client–server de tip quiz în terminal. Tema este diferită de Battleships: mai mulți participanți răspund la întrebări despre rețele și primesc un clasament live.
 
