@@ -2,7 +2,7 @@
 
 ## Quiz Duel — proiect la Principiile Rețelelor de Calculatoare
 
-O aplicație client–server de tip quiz în terminal. Tema este diferită de Battleships: mai mulți participanți răspund la întrebări despre rețele și primesc un clasament live.
+Quiz Duel este o aplicație client–server de tip quiz în terminal, în care participanții răspund la întrebări despre rețele și urmăresc un clasament live.
 
 Proiectul respectă cerința de bază pentru nota 5: comunicare **bidirecțională** client–server prin **TCP și UDP**. Include și o cerință suplimentară ușor de demonstrat: **concurență cu thread-uri** — serverul poate deservi mai mulți clienți TCP în același timp. Interfața de terminal colorată afișează explicit protocolul fiecărui mesaj.
 
@@ -122,18 +122,6 @@ client.py ── UDP ──► server.py ── UDP ──► client.py
 - Mai există un thread pentru bucla UDP. Un lock protejează lista de clienți, scorurile și trimiterea simultană pe TCP.
 - Mesajele sunt obiecte JSON. În TCP fiecare mesaj are o linie proprie; în UDP un mesaj ocupă o singură datagramă.
 - Clientul are două thread-uri de recepție, unul pentru TCP și unul pentru UDP, astfel poate primi date în timp ce utilizatorul tastează o comandă.
-
-### Raportat la proiectul de referință
-
-| Aspect | Jocul de referință | Quiz Duel |
-| --- | --- | --- |
-| TCP bidirecțional | mutări și mesaje de joc | comenzi, întrebări, răspunsuri și clasament |
-| UDP bidirecțional | chat | înregistrare, întrebări, răspunsuri și confirmări |
-| Concurență | thread pentru fiecare jucător | thread pentru fiecare client TCP și thread separat pentru UDP |
-| Limbaje | Python și C++ | Python |
-| Interfață | ferestre Tkinter cu table de joc | interfață în terminal, cu mesaje colorate |
-
-Quiz Duel păstrează tema și codul mai simple, dar permite demonstrarea TCP, UDP și a concurenței. Nu include motor C++ sau interfață grafică Tkinter.
 
 ### Mini-scenariu de prezentare (1–2 minute)
 
