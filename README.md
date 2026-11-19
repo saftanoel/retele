@@ -2,15 +2,15 @@
 
 ## Quiz Duel — proiect la Principiile Rețelelor de Calculatoare
 
-Quiz Duel este o aplicație client–server de tip quiz în terminal, în care participanții răspund la întrebări despre rețele și urmăresc un clasament live.
+Quiz Duel este o aplicație client–server cu interfață grafică Tkinter. Jucătorii răspund la întrebări despre rețele, văd clasamentul live și pot trimite răspunsuri prin TCP sau UDP. `client.py` rămâne disponibil ca variantă de terminal.
 
-Proiectul respectă cerința de bază pentru nota 5: comunicare **bidirecțională** client–server prin **TCP și UDP**. Include și o cerință suplimentară ușor de demonstrat: **concurență cu thread-uri** — serverul poate deservi mai mulți clienți TCP în același timp. Interfața de terminal colorată afișează explicit protocolul fiecărui mesaj.
+Proiectul respectă cerința de bază pentru nota 5: comunicare **bidirecțională** client–server prin **TCP și UDP**. Include și o cerință suplimentară ușor de demonstrat: **concurență cu thread-uri** — serverul poate deservi mai mulți clienți TCP în același timp. GUI-ul afișează întrebările, clasamentul și protocolul folosit pentru răspuns.
 
-Nu sunt necesare module externe; este suficient Python 3.9+.
+Nu sunt necesare biblioteci externe; proiectul folosește Python 3.9+ și Tkinter, inclus de obicei în instalarea Python.
 
 ## Demonstrație rapidă (pe același calculator)
 
-Deschide două terminale în folderul proiectului.
+Deschide două terminale în folderul proiectului. Serverul rulează în primul terminal; fereastra clientului este grafică.
 
 În primul terminal pornește serverul:
 
@@ -18,43 +18,34 @@ Deschide două terminale în folderul proiectului.
 python3 server.py
 ```
 
-În al doilea terminal pornește clientul:
+În al doilea terminal pornește interfața grafică:
 
 ```bash
-python3 client.py --name Ana
+python3 gui_client.py
 ```
 
-În client scrie, pe rând:
+În fereastra care apare, lasă `127.0.0.1`, porturile `52000` și `52001`, scrie numele `Ana` și apasă **Conectare**. Apoi:
 
-```text
-start
-answer 2
-next
-udp 3
-ping
-```
-
-Ce se vede la prezentare:
-
-1. `start` pleacă de la client la server prin **TCP**, iar întrebarea se întoarce de la server la client prin **TCP** și, după înregistrare, și prin **UDP**.
-2. `answer 2` trimite răspunsul prin **TCP**. Serverul trimite înapoi rezultatul și clasamentul.
-3. `udp 3` trimite același tip de răspuns, dar într-o **datagramă UDP**. Serverul răspunde prin UDP.
-4. `ping` arată două răspunsuri `PONG`: unul TCP, unul UDP.
+- Apasă **Ping TCP + UDP** și verifică în tabul **Activitate rețea** că apar două răspunsuri `PONG`.
+- Apasă **Start / următoarea**. GUI-ul afișează întrebarea o singură dată și indică dacă a fost primită prin `TCP + UDP`.
+- Selectează răspunsul `2` și apasă **Răspunde prin TCP**.
+- Apasă din nou **Start / următoarea**, selectează răspunsul `3` și apasă **Răspunde prin UDP**.
+- Pentru chat, deschide tabul **Chat (TCP)**.
 
 Pentru a arăta concurența, deschide un al treilea terminal:
 
 ```bash
-python3 client.py --name Mihai
+python3 gui_client.py
 ```
 
-Amândoi clienții primesc întrebările, mesajele de chat și clasamentul. Pe server apar conexiunile și tipul transportului pentru fiecare răspuns.
+Conectează al doilea client ca `Mihai`. Ambele ferestre primesc întrebările și clasamentul. Serverul rămâne în terminal și afișează conexiunile și răspunsurile.
 
 ## Pornire din VS Code
 
 1. Instalează extensia **Python** de la Microsoft dacă VS Code o cere.
 2. Alege `File → Open Folder...` și selectează folderul `retele`.
 3. Deschide `server.py`, apoi apasă butonul ▶ sau deschide terminalul integrat și rulează `python3 server.py`.
-4. Apasă `+` în zona Terminal pentru un al doilea terminal; rulează `python3 client.py --name Ana`.
+4. Apasă `+` în zona Terminal pentru un al doilea terminal; rulează `python3 gui_client.py` și conectează-te din fereastra grafică.
 
 Este important ca serverul să pornească înaintea clientului.
 
@@ -63,7 +54,7 @@ Este important ca serverul să pornească înaintea clientului.
 1. `Open` → selectează folderul proiectului.
 2. La primul fișier Python, alege un interpreter Python 3.9 sau mai nou.
 3. Click dreapta pe `server.py` → **Run 'server'**.
-4. Click dreapta pe `client.py` → **Modify Run Configuration** și în *Parameters* scrie `--name Ana`; apoi rulează configurația.
+4. Click dreapta pe `gui_client.py` → **Run 'gui_client'**; completează numele în fereastră și apasă **Conectare**.
 
 ## Două calculatoare din aceeași rețea
 
@@ -73,15 +64,23 @@ Pe calculatorul server:
 python3 server.py --host 0.0.0.0
 ```
 
-Identifică IP-ul local al serverului (de exemplu `192.168.1.23`). Pe calculatorul client:
+Identifică IP-ul local al serverului (de exemplu `192.168.1.23`). Pe calculatorul client pornește `python3 gui_client.py`, apoi completează IP-ul serverului în câmpul **Server / IP**.
 
-```bash
-python3 client.py --host 192.168.1.23 --name Ana
-```
+Porturile implicite sunt **52000/TCP** și **52001/UDP**. Dacă sistemul întreabă despre firewall, permite Python pentru rețeaua locală sau permite aceste două porturi. Dacă unul este ocupat, pornește serverul cu porturi alternative, de exemplu `python3 server.py --tcp-port 52010 --udp-port 52011`, apoi introdu aceleași numere în câmpurile TCP și UDP din GUI.
 
-Porturile implicite sunt **52000/TCP** și **52001/UDP**. Dacă sistemul întreabă despre firewall, permite Python pentru rețeaua locală sau permite aceste două porturi. Dacă unul este ocupat, pornește serverul și clienții cu aceleași porturi alternative, de exemplu `--tcp-port 52010 --udp-port 52011`. Pentru demonstrație, varianta cu două terminale pe același calculator este cea mai simplă.
+## Acțiuni în GUI și comenzile clientului de terminal
 
-## Comenzi client
+În interfața grafică, butoanele corespund acestor mesaje:
+
+| Acțiune GUI | Ce trimite / face | Protocol |
+| --- | --- | --- |
+| **Start / următoarea** | cere serverului următoarea întrebare | TCP |
+| **Răspunde prin TCP** | trimite varianta selectată | TCP |
+| **Răspunde prin UDP** | trimite varianta selectată ca datagramă | UDP |
+| **Ping TCP + UDP** | verifică ambele conexiuni | TCP + UDP |
+| **Chat (TCP)** | trimite mesaj tuturor clienților | TCP |
+
+Alternativ, clientul de terminal `client.py` acceptă comenzile:
 
 | Comandă | Ce face | Protocol |
 | --- | --- | --- |
@@ -113,26 +112,26 @@ Un **socket** este un capăt de comunicare în rețea. Îl putem vedea ca o uș�
 ### Cum este organizat codul
 
 ```text
-client.py ── TCP ──► server.py ── TCP ──► client.py
-client.py ── UDP ──► server.py ── UDP ──► client.py
+gui_client.py / client.py ── TCP ──► server.py ── TCP ──► client
+gui_client.py / client.py ── UDP ──► server.py ── UDP ──► client
 ```
 
 - `server.py` deschide un socket TCP pe portul 52000 și unul UDP pe portul 52001.
 - Pentru fiecare client TCP acceptat, serverul creează un **thread** separat. Astfel un client lent nu blochează ceilalți clienți.
 - Mai există un thread pentru bucla UDP. Un lock protejează lista de clienți, scorurile și trimiterea simultană pe TCP.
 - Mesajele sunt obiecte JSON. În TCP fiecare mesaj are o linie proprie; în UDP un mesaj ocupă o singură datagramă.
-- Clientul are două thread-uri de recepție, unul pentru TCP și unul pentru UDP, astfel poate primi date în timp ce utilizatorul tastează o comandă.
+- Clienții au thread-uri separate pentru recepția TCP și UDP. GUI-ul pune mesajele primite într-o coadă, iar fereastra este actualizată în thread-ul Tkinter.
 
 ### Mini-scenariu de prezentare (1–2 minute)
 
-> „Am făcut Quiz Duel, o aplicație client–server. Serverul ascultă simultan pe portul 52000 prin TCP și 52001 prin UDP. Clientul trimite `HELLO` prin TCP, primește un token și își înregistrează apoi adresa UDP. Deci avem comunicare în ambele direcții pe ambele protocoale. Prin `answer` trimit răspuns fiabil prin TCP; prin `udp` trimit o datagramă UDP, iar serverul răspunde cu confirmarea. Serverul folosește thread-uri pentru clienți multipli, iar clasamentul este transmis tuturor.”
+> „Am făcut Quiz Duel, o aplicație client–server cu interfață grafică. Serverul ascultă simultan pe portul 52000 prin TCP și 52001 prin UDP. Clientul se conectează prin TCP, apoi își înregistrează adresa UDP. Din GUI aleg o variantă și protocolul de trimitere; serverul răspunde prin același protocol și actualizează clasamentul. Serverul folosește thread-uri pentru clienți multipli.”
 
 ## Verificare rapidă
 
 Verifică sintaxa înainte de prezentare:
 
 ```bash
-python3 -m py_compile common.py server.py client.py
+python3 -m py_compile common.py server.py client.py gui_client.py
 ```
 
 ## Fișiere
@@ -140,6 +139,7 @@ python3 -m py_compile common.py server.py client.py
 | Fișier | Rol |
 | --- | --- |
 | `server.py` | server concurent TCP + UDP și logica quizului |
-| `client.py` | client interactiv care folosește ambele transporturi |
+| `gui_client.py` | client grafic Tkinter cu joc, clasament, chat și activitate rețea |
+| `client.py` | client de terminal alternativ care folosește ambele transporturi |
 | `common.py` | protocol JSON, validare și afișare comună |
 | `README.md` | ghid de rulare și teorie pentru prezentare |
