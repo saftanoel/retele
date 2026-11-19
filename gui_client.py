@@ -401,7 +401,8 @@ def main() -> None:
     parser.add_argument("--web-port", type=int, default=0, help="portul interfeței locale (0 = automat)")
     arguments = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", arguments.web_port), GUIRequestHandler)
-    address, port = server.server_address
+    address = server.server_address[0]
+    port = server.server_address[1]
     url = f"http://{address}:{port}/"
     print("Quiz Duel — interfață grafică în browser")
     print(f"Deschid: {url}")
